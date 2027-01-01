@@ -431,15 +431,12 @@ async function investigateAlert(alertId) {
           Reports
         </p>
 
-       <button
-  onClick={() => {
-    alert("Settings button clicked");
-    showView("settings");
-  }}
+       <p
   className={`menu ${activeView === "settings" ? "active" : ""}`}
+  onClick={() => showView("settings")}
 >
   Settings
-</button>
+</p>
         <div className="sidebar-bottom">
           AI Security Monitoring
         </div>

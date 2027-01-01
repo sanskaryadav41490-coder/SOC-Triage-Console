@@ -37,6 +37,16 @@ body {
   border-radius: 8px;
   cursor: pointer;
 }
+button.menu {
+  display: block;
+  width: 100%;
+  text-align: left;
+  font-size: 16px;
+  font-family: inherit;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+}
 
 .menu.active,
 .menu:hover {

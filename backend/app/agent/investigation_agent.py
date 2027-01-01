@@ -70,6 +70,41 @@ def call_openrouter(prompt, api_key):
         usage.get("prompt_tokens", 0)
         + usage.get("completion_tokens", 0)
     )
+def call_nvidia(prompt, api_key):
+    model = "meta/llama-3.3-70b-instruct"
+
+    payload = {
+        "model": model,
+        "messages": [
+            {"role": "user", "content": prompt}
+        ],
+        "temperature": 0,
+"max_tokens": 1024,
+"response_format": {"type": "json_object"}
+    }
+
+    request = urllib.request.Request(
+        "https://integrate.api.nvidia.com/v1/chat/completions",
+        data=json.dumps(payload).encode("utf-8"),
+        headers={
+            "Authorization": f"Bearer {api_key}",
+            "Content-Type": "application/json"
+        },
+        method="POST"
+    )
+
+    with urllib.request.urlopen(request, timeout=60) as response:
+        result = json.loads(response.read().decode("utf-8"))
+
+    content = result["choices"][0]["message"]["content"]
+    ai_result = json.loads(content)
+
+    usage = result.get("usage", {})
+
+    return ai_result, model, (
+        usage.get("prompt_tokens", 0)
+        + usage.get("completion_tokens", 0)
+    )
 
 
 def investigate_alert(db, alert_id):
@@ -188,6 +223,31 @@ The analyst makes the final decision.
         except Exception as error:
             trace.append({
                 "tool": "openrouter_error",
+                "error": str(error)[:500]
+            })
+    # NVIDIA NIM AI
+    if provider == "nvidia" and api_key:
+        try:
+            ai_result, model_name, token_count = call_nvidia(
+                prompt,
+                api_key
+            )
+
+            if ai_result.get("suggested_verdict") in [
+                "suspicious", "benign", "needs_review"
+            ]:
+                verdict = ai_result["suggested_verdict"]
+
+            summary = str(ai_result.get("summary", summary))[:1000]
+
+            if ai_result.get("confidence") in ["low", "medium", "high"]:
+                confidence = ai_result["confidence"]
+
+            run_status = "completed"
+
+        except Exception as error:
+            trace.append({
+                "tool": "nvidia_error",
                 "error": str(error)[:500]
             })
 
