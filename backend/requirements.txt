@@ -1,0 +1,10 @@
+fastapi
+uvicorn
+sqlalchemy
+pydantic
+pyyaml
+pandas
+pytest
+ollama
+reportlab
+passlib[bcrypt]
