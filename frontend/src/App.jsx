@@ -2,7 +2,8 @@
 import { useEffect, useState } from "react";
 import "./App.css";
 
-const API = "http://127.0.0.1:8001";
+
+const API = "https://soc-triage-console-jvwu.onrender.com";
 
 function App() {
   const [alerts, setAlerts] = useState([]);
