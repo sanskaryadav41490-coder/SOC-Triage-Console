@@ -28,8 +28,9 @@ def read_ai_settings():
                 key, value = line.split("=", 1)
                 settings[key.strip()] = value.strip().strip('"').strip("'")
 
-    return settings
+    settings.update(os.environ)
 
+    return settings
 
 def call_openrouter(prompt, api_key):
     model = os.getenv(
