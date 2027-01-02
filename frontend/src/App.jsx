@@ -390,9 +390,8 @@ async function investigateAlert(alertId) {
     console.log("AI Investigation Result:", data);
 
     alert(
-      `Investigation completed!\nModel: ${investigation.model_name}\nVerdict: ${investigation.verdict}`
-    );
-
+  `Investigation completed!\nModel: ${investigation.model}\nVerdict: ${investigation.suggested_verdict}`
+);
   } catch (error) {
     alert("Investigation Error: " + error.message);
   }
