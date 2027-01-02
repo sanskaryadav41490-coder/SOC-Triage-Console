@@ -4,17 +4,18 @@
 
 ## Project Overview
 
-SOC Triage Console is an AI-powered security monitoring and investigation application designed for small offices.
+SOC Triage Console is an AI-assisted security monitoring and investigation application designed for small offices.
 
-It helps security analysts monitor security alerts, investigate suspicious activities, manage security cases, and generate reports using AI assistance.
+It helps analysts monitor security events, detect suspicious activities, investigate alerts using AI assistance, manage security cases, and generate security reports.
 
-The application uses local log storage and provides an analyst-friendly dashboard.
+The analyst remains responsible for reviewing AI findings and making final security decisions.
 
 ## Features
 
-- Analyst Login
+- Analyst Login and Authentication
 - Security Alerts Dashboard
-- Windows/Linux Security Log Ingestion
+- Synthetic Security Log Generation
+- Log Ingestion and Database Storage
 - Automated Security Detection
 - AI-Powered Alert Investigation
 - Case Management
@@ -27,66 +28,25 @@ The application uses local log storage and provides an analyst-friendly dashboar
 
 ## Technologies Used
 
-### Frontend
-- React.js
-- JavaScript
-- HTML5
-- CSS3
-- Vite
+**Frontend:** React.js, JavaScript, HTML5, CSS3, Vite
 
-### Backend
-- Python
-- FastAPI
-- SQLAlchemy
-- SQLite
-- REST API
+**Backend:** Python, FastAPI, SQLAlchemy, REST API
 
-### AI Integration
-- OpenRouter
-- NVIDIA NIM
+**Database:** SQLite
 
-### Development Tools
-- Visual Studio Code
-- Git
-- GitHub
+**AI Integration:** OpenRouter, NVIDIA NIM
 
-## Project Structure
-
-```text
-SOC-Triage-Console/
-│
-├── backend/
-│   ├── app/
-│   │   ├── agent/
-│   │   ├── ingestion/
-│   │   ├── routes/
-│   │   ├── tools/
-│   │   ├── database.py
-│   │   ├── detection.py
-│   │   ├── main.py
-│   │   └── models.py
-│   ├── tests/
-│   └── requirements.txt
-│
-├── data/
-│   └── sample_logs/
-│
-├── frontend/
-│   ├── public/
-│   ├── src/
-│   ├── package.json
-│   └── vite.config.js
-│
-├── .gitignore
-├── Dockerfile
-├── docker-compose.yml
-├── start.ps1
-└── README.md
-```
+**Tools:** VS Code, Git, GitHub
 
 ## Installation and Setup
 
-### 1. Clone the Repository
+### Prerequisites
+
+- Python 3.12
+- Node.js and npm
+- Git
+
+### 1. Clone Repository
 
 ```bash
 git clone https://github.com/sanskaryadav41490-coder/SOC-Triage-Console.git
@@ -95,32 +55,33 @@ cd SOC-Triage-Console
 
 ### 2. Backend Setup
 
-Create and activate a Python virtual environment.
+Create virtual environment:
 
 ```powershell
 python -m venv venv
-.\venv\Scripts\Activate
 ```
 
-Install backend dependencies:
+Activate it:
+
+```powershell
+.\venv\Scripts\Activate.ps1
+```
+
+Install dependencies:
 
 ```bash
 pip install -r backend/requirements.txt
 ```
 
-Start the backend server:
+Start backend:
 
 ```bash
 uvicorn backend.app.main:app --reload --port 8001
 ```
 
-Backend API:
+Backend: http://127.0.0.1:8001
 
-http://127.0.0.1:8001
-
-API Documentation:
-
-http://127.0.0.1:8001/docs
+API Documentation: http://127.0.0.1:8001/docs
 
 ### 3. Frontend Setup
 
@@ -132,26 +93,48 @@ npm install
 npm run dev
 ```
 
-Open the frontend:
+Frontend: http://localhost:5173
 
-http://localhost:5173
+## Log Generation and Detection
+
+From the project root, activate the backend virtual environment.
+
+Generate synthetic security logs:
+
+```bash
+python backend/app/ingestion/generate_logs.py
+```
+
+Ingest generated logs:
+
+```bash
+python -m backend.app.ingestion.ingest_logs
+```
+
+Run security detection:
+
+```bash
+python -m backend.app.detection
+```
+
+These commands demonstrate the local synthetic log processing workflow.
 
 ## AI Configuration
 
 1. Open the application.
 2. Navigate to AI Settings.
-3. Select an AI provider (OpenRouter or NVIDIA NIM).
+3. Select OpenRouter or NVIDIA NIM.
 4. Enter your own API key.
-5. Save the AI settings.
+5. Save the settings.
 6. Use AI Investigation to investigate security alerts.
 
-**Security Note:** Never upload API keys, passwords, or `.env` files to GitHub.
+Never commit API keys, passwords, or `.env` files to GitHub.
 
 ## Case Management
 
-The application allows analysts to:
+Analysts can:
 
-- Create and review security cases.
+- Review security cases.
 - Update case verdicts.
 - Add investigation comments.
 - Close cases with a closing reason.
@@ -159,31 +142,26 @@ The application allows analysts to:
 
 ## Reports
 
-The Reports section provides security summaries, including:
-
-- Total security alerts.
-- High, medium, and low severity alerts.
-- Total cases.
-- Open and closed cases.
+The Reports section provides security summaries, including alert severity and case status.
 
 Reports can be viewed in HTML format and downloaded as PDF.
 
 ## Database
 
-SQLite is used for local data storage.
+SQLite is used for local application data storage, including security events, alerts, cases, analyst comments, and investigation records.
 
-The database stores security events, alerts, cases, analyst comments, and investigation information.
+## Deployment
+
+Frontend: https://soc-triage-console-jet.vercel.app
+
+Backend: https://soc-triage-console-jvwu.onrender.com
+
+GitHub: https://github.com/sanskaryadav41490-coder/SOC-Triage-Console
+
+The hosted deployment includes synthetic demo alerts. Local log ingestion is intended to run in the local environment.
 
 ## Project Objective
 
-The main objective of this project is to develop an installable and AI-assisted SOC triage solution for small offices.
+The objective is to provide small offices with an installable AI-assisted SOC triage solution that helps analysts investigate security alerts while keeping final decisions under human control.
 
-It helps analysts investigate security alerts efficiently while keeping the analyst responsible for final security decisions.
-
----
-
-**Project Name:** SOC Triage Console
-
-**Developer:** Sanskar Yadav
-
-**GitHub Repository:** https://github.com/sanskaryadav41490-coder/SOC-Triage-Console
+**Project:** SOC Triage Console
